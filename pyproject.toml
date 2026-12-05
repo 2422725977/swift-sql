@@ -4,16 +4,53 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "swiftsql"
-version = "0.1.0"
-description = "Fast, accurate, multi-dialect lightweight Text-to-SQL with Auto-Think, self-repair, refusal, and execution-guided DPO"
+version = "0.2.0"
+description = "SwiftSQL-3B: Lightweight bilingual Text-to-SQL model, read-only sqlglot guardrail, zero-dependency MCP server, and FastAPI gateway for PostgreSQL/MySQL/SQLite."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
+keywords = [
+    "sql",
+    "text-to-sql",
+    "nl2sql",
+    "sqlglot",
+    "postgresql",
+    "mysql",
+    "sqlite",
+    "mcp",
+    "mcp-server",
+    "guardrails",
+    "ai-agent",
+    "ollama",
+    "gguf",
+    "slm",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
     "sqlglot>=25.0.0",
     "pyyaml>=6.0.1",
     "pydantic>=2.7.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/2422725977/swift-sql"
+Repository = "https://github.com/2422725977/swift-sql"
+Issues = "https://github.com/2422725977/swift-sql/issues"
+Models = "https://huggingface.co/xiain/SwiftSQL-3B-GGUF"
+
+[project.scripts]
+swiftsql = "swiftsql.cli:main"
+swiftsql-mcp = "swiftsql.mcp_server:main"
 
 [project.optional-dependencies]
 data = [

@@ -99,7 +99,7 @@ def create_app(
             return data["choices"][0]["message"]["content"]
 
     call_llm = llm_caller or default_llm_caller
-    app = FastAPI(title="SwiftSQL API Gateway", version="0.1.0")
+    app = FastAPI(title="SwiftSQL API Gateway", version="0.2.0")
 
     def verify_api_key(authorization: Optional[str] = Header(default=None)) -> str:
         if not valid_keys:
