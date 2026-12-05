@@ -23,17 +23,21 @@ _DIALECT_MAP = {
     "mariadb": "mysql",
 }
 
-_FORBIDDEN_EXPRESSIONS = (
-    exp.Insert,
-    exp.Update,
-    exp.Delete,
-    exp.Drop,
-    exp.Alter,
-    exp.Create,
-    exp.Command,
-    exp.Merge,
-    exp.Grant,
-    exp.Revoke,
+_FORBIDDEN_EXPRESSIONS = tuple(
+    getattr(exp, _name)
+    for _name in (
+        "Insert",
+        "Update",
+        "Delete",
+        "Drop",
+        "Alter",
+        "Create",
+        "Command",
+        "Merge",
+        "Grant",
+        "Revoke",
+    )
+    if hasattr(exp, _name)
 )
 
 
